@@ -68,3 +68,6 @@ ifneq ($(wildcard packages/apps/Weather/Android.bp),)
 PRODUCT_PACKAGES += \
     Weather
 endif
+
+# Extra ringtones, alarms and notification sounds
+$(call inherit-product, vendor/murikbmx/audio/audio.mk)
