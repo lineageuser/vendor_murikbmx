@@ -11,3 +11,10 @@ prebuilt_etc {
     sub_dir: "init",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "init.murikbmx.regional.rc",
+    src: "init.murikbmx.regional.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

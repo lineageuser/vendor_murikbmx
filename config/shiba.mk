@@ -9,3 +9,43 @@ MURIKBMX_DIR := vendor/murikbmx
 # Slow charging (usb_5v_only): property driven, applied by init
 PRODUCT_PACKAGES += \
     init.murikbmx.charging.rc
+
+# Regional restrictions (VoLTE, VoWiFi, video calling, RCS, 5G)
+# Based on https://github.com/klab7/Pixel-Regional-Restrictions-Disabler
+PRODUCT_PACKAGES += \
+    init.murikbmx.regional.rc
+
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    persist.dbg.ims_volte_enable=1 \
+    persist.dbg.volte_avail_ovr=1 \
+    persist.dbg.vt_avail_ovr=1 \
+    persist.dbg.wfc_avail_ovr=1 \
+    persist.radio.volte.dan_support=true \
+    persist.radio.rat_on=combine \
+    persist.radio.data_ltd_sys_ind=1 \
+    persist.radio.data_con_rprt=1 \
+    persist.radio.calls.on.ims=1 \
+    persist.radio.VT_ENABLE=1 \
+    persist.radio.VT_HYBRID_ENABLE=1 \
+    persist.radio.force_on_dc=true \
+    persist.radio.NO_STAPA=1 \
+    persist.sys.cust.lte_config=true \
+    persist.rcs.supported=1 \
+    persist.data.iwlan=1 \
+    persist.data.iwlan.enable=true \
+    persist.data.iwlan.ipsec.ap=1
+
+PRODUCT_VENDOR_PROPERTIES += \
+    persist.vendor.radio.5g=1 \
+    persist.vendor.radio.5g_mode_pref=1 \
+    persist.vendor.radio.5g_mode_pref_0=1 \
+    persist.vendor.radio.5g_mode_pref_1=1 \
+    persist.vendor.radio.calls.on.ims=1 \
+    persist.vendor.radio.data_con_rprt=1 \
+    persist.vendor.radio.data_ltd_sys_ind=1 \
+    persist.vendor.radio.enable_temp_dds=true \
+    persist.vendor.radio.force_ltd_sys_ind=1 \
+    persist.vendor.radio.force_on_dc=true \
+    persist.vendor.radio.manual_nw_rej_ct=1 \
+    persist.vendor.radio.redir_party_num=1 \
+    ro.vendor.radio.5g=3

@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: murikbmx
+# SPDX-License-Identifier: Apache-2.0
+#
+# Report a supported country to apps that gate features by region, like the
+# Pixel Regional Restrictions Disabler module does after boot. Lives on
+# system_ext so that init (not vendor_init) may set the radio properties.
+on property:sys.boot_completed=1
+    setprop gsm.operator.iso-country us,us
+    setprop gsm.sim.operator.iso-country us,us
