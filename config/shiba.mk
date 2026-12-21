@@ -49,3 +49,6 @@ PRODUCT_VENDOR_PROPERTIES += \
     persist.vendor.radio.manual_nw_rej_ct=1 \
     persist.vendor.radio.redir_party_num=1 \
     ro.vendor.radio.5g=3
+
+# BCR (Basic Call Recorder) as a privileged system app
+$(call inherit-product-if-exists, vendor/bcr/bcr.mk)
