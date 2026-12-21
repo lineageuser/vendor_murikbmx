@@ -1,0 +1,13 @@
+// SPDX-FileCopyrightText: murikbmx
+// SPDX-License-Identifier: Apache-2.0
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+prebuilt_etc {
+    name: "init.murikbmx.charging.rc",
+    src: "init.murikbmx.charging.rc",
+    sub_dir: "init",
+    vendor: true,
+}

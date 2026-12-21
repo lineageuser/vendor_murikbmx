@@ -1,0 +1,2 @@
+# Charging speed applied or mirrored by the framework
+set_prop(system_server, slow_charge_prop)

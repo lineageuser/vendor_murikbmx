@@ -1,0 +1,3 @@
+# Slow charging mode and current, set by Settings, SystemUI and
+# system_server, applied by init.murikbmx.charging.rc (vendor_init)
+system_restricted_prop(slow_charge_prop)

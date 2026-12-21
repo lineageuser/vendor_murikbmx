@@ -1,0 +1,2 @@
+# Settings > Battery > Charging speed
+set_prop(system_app, slow_charge_prop)

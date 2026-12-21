@@ -1,0 +1,2 @@
+# init.murikbmx.charging.rc reads the slow charging properties
+get_prop(vendor_init, slow_charge_prop)
