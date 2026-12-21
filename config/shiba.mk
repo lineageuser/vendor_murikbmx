@@ -58,3 +58,7 @@ ifneq ($(wildcard packages/apps/ColumbusService/Android.bp),)
 PRODUCT_PACKAGES += \
     ColumbusService
 endif
+
+# Battery ring around the front camera cutout (OLED screen)
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    ro.lineage.battery_ring.supported=true
