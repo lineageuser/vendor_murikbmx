@@ -62,3 +62,9 @@ endif
 # Battery ring around the front camera cutout (OLED screen)
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.lineage.battery_ring.supported=true
+
+# Weather
+ifneq ($(wildcard packages/apps/Weather/Android.bp),)
+PRODUCT_PACKAGES += \
+    Weather
+endif
