@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: murikbmx
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- No extra padding for the rounded corners (stock: 70px from framework-res) -->
+    <dimen name="rounded_corner_content_padding">0dp</dimen>
+
+    <!-- the padding on the start of the statusbar -->
+    <dimen name="status_bar_padding_start">3dp</dimen>
+
+    <!-- the padding on the end of the statusbar -->
+    <dimen name="status_bar_padding_end">3dp</dimen>
+
+    <!-- Margin on the left side of the carrier text on Keyguard (stock: 70px) -->
+    <dimen name="keyguard_carrier_text_margin">5dp</dimen>
+</resources>

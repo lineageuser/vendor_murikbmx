@@ -74,3 +74,7 @@ $(call inherit-product, vendor/murikbmx/audio/audio.mk)
 
 # Google Sans Flex font (fonts.xml / font_fallback.xml are configured in frameworks/base)
 $(call inherit-product-if-exists, external/google-fonts/google-sans-flex/fonts.mk)
+
+# SystemUI status bar padding
+PRODUCT_PACKAGES += \
+    MurikbmxSystemUIOverlayShiba
