@@ -52,3 +52,9 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # BCR (Basic Call Recorder) as a privileged system app
 $(call inherit-product-if-exists, vendor/bcr/bcr.mk)
+
+# Quick Tap (double tap on the back, Columbus CHRE nanoapp)
+ifneq ($(wildcard packages/apps/ColumbusService/Android.bp),)
+PRODUCT_PACKAGES += \
+    ColumbusService
+endif
