@@ -45,6 +45,9 @@ main() {
     cd "$TREE" || die "нет папки $TREE"
     export PATH=$NODE:$HOME/bin:$PATH
     export LC_ALL=C.UTF-8
+    # Без ccache, даже если он включён в .bashrc: out собран без него, а смена
+    # этих переменных меняет команды компиляции и пересобирает почти всё.
+    unset USE_CCACHE CCACHE_EXEC
     local JDK=$TREE/prebuilts/jdk/jdk25/linux-x86/bin
     local KEYS=$TREE/keys/$DEVICE
     local OPENSSL=$TREE/prebuilts/build-tools/linux-x86/bin/openssl
