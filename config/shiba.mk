@@ -78,3 +78,7 @@ $(call inherit-product-if-exists, external/google-fonts/google-sans-flex/fonts.m
 # SystemUI status bar padding
 PRODUCT_PACKAGES += \
     MurikbmxSystemUIOverlayShiba
+
+# Pure black dark theme (Settings.Secure berry_black_theme)
+PRODUCT_PACKAGES += \
+    LineageBlackTheme
