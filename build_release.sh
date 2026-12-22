@@ -12,6 +12,8 @@ usage() {
 
   --no-sync     не обновлять исходники (собрать то, что лежит на диске)
   --no-sign     только собрать, без подписи и папки релиза
+  --sign-only ПАПКА  не собирать, а подписать готовую сборку из папки unsigned-НОМЕР
+                (файлы shiba-target_files.zip и shiba-otatools.zip)
   --out ПАПКА   куда складывать релизы (по умолчанию /mnt/build/graphene-releases)
   -h, --help    эта справка
 
@@ -25,12 +27,13 @@ main() {
     local TREE=${TREE:-/mnt/build/graphene}
     local OUT_ROOT=/mnt/build/graphene-releases
     local NODE=/mnt/build/tools/node/bin
-    local SYNC=1 SIGN=1
+    local SYNC=1 SIGN=1 READY=
 
     while [[ $# -gt 0 ]]; do
         case $1 in
             --no-sync) SYNC=0 ;;
             --no-sign) SIGN=0 ;;
+            --sign-only) shift; READY=$(realpath -e "${1:?}") || return 1; SYNC=0 ;;
             --out) shift; OUT_ROOT=${1:?} ;;
             -h|--help) usage; return 0 ;;
             *) echo "Неизвестный параметр: $1" >&2; usage; return 1 ;;
@@ -107,6 +110,20 @@ main() {
         }
     fi
 
+    if [[ -n $READY ]]; then
+        [[ $SIGN = 1 ]] || die "--sign-only и --no-sign несовместимы"
+        step "Готовая сборка: $READY"
+        local z
+        for z in target_files otatools; do [[ -s $READY/$DEVICE-$z.zip ]] || die "нет файла $READY/$DEVICE-$z.zip"; done
+        # Номер берётся из самой сборки, иначе он разойдётся с прошивкой
+        BUILD_NUMBER=$(unzip -p "$READY/$DEVICE-target_files.zip" SYSTEM/build.prop | sed -n 's/^ro.build.version.incremental=//p')
+        [[ $BUILD_NUMBER =~ ^[0-9]{10}$ ]] || die "не определить номер сборки"
+        [[ ! -e $OUT_ROOT/$BUILD_NUMBER ]] || die "$OUT_ROOT/$BUILD_NUMBER уже есть"
+        local LOGS=$OUT_ROOT/logs
+        mkdir -p "$LOGS" "releases/$BUILD_NUMBER" || die "не создать папки"
+        cp "$READY/$DEVICE-target_files.zip" "$READY/$DEVICE-otatools.zip" "releases/$BUILD_NUMBER/" || die "копирование"
+        echo "Номер сборки: $BUILD_NUMBER"
+    else
     # Номер и дата задаются явно: иначе envsetup возьмёт их от прошлой сборки
     # и обновление не установится поверх неё.
     local n=0
@@ -151,6 +168,7 @@ main() {
     # ---------------------------------------------------------------- подпись
     step "Подготовка релиза"
     script/finalize.sh || die "finalize.sh"
+    fi # READY
 
     step "Подпись"
     local SIGN_LOG=$LOGS/sign-$BUILD_NUMBER.log
