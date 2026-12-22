@@ -1,0 +1,2 @@
+# Quick Settings charging speed tile, charging details and charging limit (SystemUI)
+set_prop(systemui_app, slow_charge_prop)

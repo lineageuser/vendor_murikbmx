@@ -12,9 +12,7 @@ PRODUCT_PACKAGES += \
 
 # Regional restrictions (VoLTE, VoWiFi, video calling, RCS, 5G)
 # Based on https://github.com/klab7/Pixel-Regional-Restrictions-Disabler
-PRODUCT_PACKAGES += \
-    init.murikbmx.regional.rc
-
+# The US SIM country for user apps is in TelephonyManager.getSimCountryIsoForPhone()
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     persist.dbg.ims_volte_enable=1 \
     persist.dbg.volte_avail_ovr=1 \
@@ -74,6 +72,11 @@ $(call inherit-product, vendor/murikbmx/audio/audio.mk)
 
 # Google Sans Flex font (fonts.xml / font_fallback.xml are configured in frameworks/base)
 $(call inherit-product-if-exists, external/google-fonts/google-sans-flex/fonts.mk)
+
+# Apps removed by init.murikbmx.charging.rc "overrides"; LiveWallpapersPicker is what pulls in the
+# live wallpaper feature flag, which has to stay.
+PRODUCT_PACKAGES += \
+    android.software.live_wallpaper.xml
 
 # SystemUI status bar padding
 PRODUCT_PACKAGES += \

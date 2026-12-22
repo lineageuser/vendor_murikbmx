@@ -8,13 +8,14 @@ package {
 prebuilt_etc {
     name: "init.murikbmx.charging.rc",
     src: "init.murikbmx.charging.rc",
+    // Not a replacement: keeps unwanted AOSP apps out of the image. Stk stays, it is the SIM menu.
+    overrides: [
+        "BookmarkProvider",
+        "LiveWallpapersPicker",
+        "MusicFX",
+        "Tag",
+    ],
     sub_dir: "init",
     vendor: true,
 }
 
-prebuilt_etc {
-    name: "init.murikbmx.regional.rc",
-    src: "init.murikbmx.regional.rc",
-    sub_dir: "init",
-    system_ext_specific: true,
-}
