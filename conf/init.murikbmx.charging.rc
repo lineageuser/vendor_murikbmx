@@ -17,6 +17,14 @@ on property:persist.sys.slow_charge_ma=*
     mkdir /mnt/vendor/persist/charging 0700 root root
     write /mnt/vendor/persist/charging/slow_charge_ma ${persist.sys.slow_charge_ma}
 
+# Charging limit chosen in Settings: stop at _stop percent, resume at _start.
+# Settings and SystemUI (at boot) set _start first, then _stop. The driver
+# only takes start < stop, so go through start = 0.
+on property:persist.sys.charge_limit_stop=*
+    write /sys/devices/platform/google,charger/charge_start_level 0
+    write /sys/devices/platform/google,charger/charge_stop_level ${persist.sys.charge_limit_stop}
+    write /sys/devices/platform/google,charger/charge_start_level ${persist.sys.charge_limit_start:-0}
+
 # Apply the saved choice before the framework does, in off-mode charging
 # too, where /data and its persistent properties are not available: as
 # early as possible, ahead of the charger mode actions that wait for all

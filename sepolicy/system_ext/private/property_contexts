@@ -1,3 +1,6 @@
 # Slow charging mode (1 = slow) and input current (mA), applied by init.murikbmx.charging.rc
 persist.sys.slow_charge     u:object_r:slow_charge_prop:s0 exact int
 persist.sys.slow_charge_ma  u:object_r:slow_charge_prop:s0 exact int
+# Charging limit levels (percent), applied by init.murikbmx.charging.rc
+persist.sys.charge_limit_start  u:object_r:slow_charge_prop:s0 exact int
+persist.sys.charge_limit_stop   u:object_r:slow_charge_prop:s0 exact int
