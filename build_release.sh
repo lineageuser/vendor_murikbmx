@@ -151,9 +151,12 @@ main() {
 
     step "Подпись"
     local SIGN_LOG=$LOGS/sign-$BUILD_NUMBER.log
+    # Временные файлы подписи (15-25 ГБ) на RAID0, а не в /tmp на NVMe
+    local SIGN_TMP=/mnt/build/tmp
+    mkdir -p "$SIGN_TMP" || die "не создать $SIGN_TMP"
     echo "Лог: $SIGN_LOG"
     # Отдельный чистый процесс. Пароль идёт через stdin, чтобы не попасть в список процессов.
-    env -i HOME="$HOME" USER="$USER" LANG=C.UTF-8 PATH="$JDK:$NODE:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
+    env -i HOME="$HOME" USER="$USER" LANG=C.UTF-8 TMPDIR="$SIGN_TMP" PATH="$JDK:$NODE:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
         bash -c 'IFS= read -r password; export password; exec bash script/generate-release.sh "$@"' _ \
         $DEVICE "$BUILD_NUMBER" <<< "$KEY_PASSWORD" > "$SIGN_LOG" 2>&1 \
         || { tail -20 "$SIGN_LOG"; die "подпись не удалась, лог: $SIGN_LOG"; }
@@ -166,7 +169,7 @@ main() {
     local INSTALL=$DEVICE-install-$BUILD_NUMBER.zip OTA=$DEVICE-ota_update-$BUILD_NUMBER.zip
     local f TMP
     for f in "$INSTALL" "$OTA" "$DEVICE-target_files.zip"; do [[ -s $REL/$f ]] || die "нет файла $f"; done
-    TMP=$(mktemp -d) || die "mktemp"
+    TMP=$(mktemp -d -p "$SIGN_TMP") || die "mktemp"
     unzip -qjo "$TF" IMAGES/vbmeta.img BOOT/kernel SYSTEM/build.prop -d "$TMP" || die "не распаковать target_files"
     local info
     info=$(PATH=$REL/bin:$PATH avbtool info_image --image "$TMP/vbmeta.img")
