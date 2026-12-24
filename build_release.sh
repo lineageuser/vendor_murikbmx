@@ -226,8 +226,8 @@ main() {
 
 elapsed() { printf '%d ч %02d мин' $(($1 / 3600)) $(($1 % 3600 / 60)); }
 
-# Пути проектов, которые в манифесте берутся из форков murikbmx
-our_projects() { sed -n 's/.*<project .*path="\([^"]*\)".*remote="murikbmx".*/\1/p' .repo/manifests/default.xml; }
+# Пути проектов, которые в манифесте берутся из форков lineageuser (до первого repo sync в манифесте ещё murikbmx)
+our_projects() { sed -n 's/.*<project .*path="\([^"]*\)".*remote="\(lineageuser\|murikbmx\)".*/\1/p' .repo/manifests/default.xml; }
 project_name() { grep -F " path=\"$1\"" .repo/manifests/default.xml | sed 's/.* name="\([^"]*\)".*/\1/'; }
 
 write_readme() {
