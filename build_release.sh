@@ -89,12 +89,12 @@ main() {
             if [[ -n $(git -C "$p" status --porcelain) ]]; then
                 echo "  $p: есть незакоммиченные изменения"; bad=1
             fi
-            want=$(git ls-remote "https://github.com/murikbmx/$(project_name "$p")" "refs/heads/$BRANCH" | cut -f1)
+            want=$(git ls-remote "https://github.com/lineageuser/$(project_name "$p")" "refs/heads/$BRANCH" | cut -f1)
             [[ -n $want ]] || die "$p: не удалось узнать состояние форка на GitHub"
             # И ветка, и текущий HEAD: после repo sync работа идёт без ветки.
             for have in $(git -C "$p" rev-parse -q --verify HEAD; git -C "$p" rev-parse -q --verify "refs/heads/$BRANCH"); do
                 [[ $have != "$want" ]] || continue
-                git -C "$p" fetch -q "https://github.com/murikbmx/$(project_name "$p")" "$BRANCH" || die "$p: git fetch"
+                git -C "$p" fetch -q "https://github.com/lineageuser/$(project_name "$p")" "$BRANCH" || die "$p: git fetch"
                 # подходит, если коммит уже есть на GitHub (форк мог уйти вперёд)
                 git -C "$p" merge-base --is-ancestor "$have" FETCH_HEAD \
                     || { echo "  $p: есть незапушенные коммиты (${have:0:10})"; bad=1; }
